@@ -1,0 +1,16 @@
+# Конфигурация MCP для Sentinel
+# Добавьте этот блок в ваш MCP-клиент (Claude Desktop, etc.)
+
+{
+  "mcpServers": {
+    "sentinel": {
+      "command": "python",
+      "args": [
+        "-m",
+        "sentinel.mcp_server"
+      ],
+      "cwd": "/path/to/your/project",
+      "env": {}
+    }
+  }
+}

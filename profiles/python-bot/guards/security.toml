@@ -1,0 +1,32 @@
+[secrets]
+# Паттерны для обнаружения секретов в Python-коде
+deny_patterns = [
+  # Python-specific
+  "(?i)os\\.environ\\[['\"](?:.*TOKEN.*|.*KEY.*|.*SECRET.*)['\"]\\s*=",
+  "(?i)print\\s*\\(\\s*f?['\"].*(?:token|key|secret|password).*(?:\\{|%|format)",
+  "(?i)logging\\.(debug|info|warning|error)\\s*\\([^)]*(?:token|key|secret|password)",
+]
+
+# Файлы, которые не проверять (тесты, моки)
+allowed_files = [
+  "test_*.py",
+  "*_test.py",
+  "conftest.py",
+  "mocks.py",
+  "fixtures.py",
+]
+
+# Кастомные правила
+[secrets.custom_rules]
+BEARER_TOKEN = "Bearer\\s+[a-zA-Z0-9_-]{20,}"
+BASE64_SECRET = "(?i)(key|token|secret)\\s*[:=]\\s*['\"][A-Za-z0-9+/]{40,}={0,2}['\"]"
+
+[runtime]
+# Запретить логирование чувствительных данных
+deny_runtime_logs = true
+
+# Разрешенные паттерны логирования (безопасные)
+allowed_log_patterns = [
+  "DEBUG_MODE",
+  "VERSION",
+]

@@ -1,0 +1,50 @@
+# Реестр переменных окружения для Python-бота
+
+[PYTHONPATH]
+required = false
+sensitive = false
+description = "Путь для импорта модулей Python"
+
+[DEBUG]
+required = false
+sensitive = false
+description = "Режим отладки"
+default = "false"
+allowed_values = ["true", "false"]
+
+[TWITTER_API_KEY]
+required = false
+sensitive = true
+description = "API ключ Twitter"
+
+[TWITTER_API_SECRET]
+required = false
+sensitive = true
+description = "API секрет Twitter"
+
+[TWITTER_BEARER_TOKEN]
+required = false
+sensitive = true
+description = "Bearer токен Twitter"
+
+[TELEGRAM_BOT_TOKEN]
+required = false
+sensitive = true
+description = "Токен Telegram бота"
+
+[DISCORD_BOT_TOKEN]
+required = false
+sensitive = true
+description = "Токен Discord бота"
+
+[GITHUB_TOKEN]
+required = false
+sensitive = true
+description = "Токен GitHub"
+
+[LOG_LEVEL]
+required = false
+sensitive = false
+description = "Уровень логирования"
+default = "INFO"
+allowed_values = ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]

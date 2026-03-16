@@ -1,0 +1,43 @@
+[secrets]
+# Паттерны для обнаружения секретов в Node.js-коде
+deny_patterns = [
+  # Node.js-specific
+  "(?i)process\\.env\\.(?:.*TOKEN.*|.*KEY.*|.*SECRET.*)",
+  "(?i)console\\.log\\s*\\([^)]*(?:token|key|secret|password)",
+  "(?i)require\\s*\\(\\s*['\"]dotenv['\"]\\s*\\)",
+  
+  # Общие паттерны
+  "api[_-]?key\\s*[:=]\\s*['\"][a-zA-Z0-9_-]{16,}['\"]",
+  "secret[_-]?key\\s*[:=]\\s*['\"][a-zA-Z0-9_-]{16,}['\"]",
+  "access[_-]?token\\s*[:=]\\s*['\"][a-zA-Z0-9_-]{16,}['\"]",
+  "Bearer\\s+[a-zA-Z0-9_-]{20,}",
+]
+
+# Файлы, которые не проверять
+allowed_files = [
+  "*.test.js",
+  "*.spec.js",
+  "*.test.ts",
+  "*.spec.ts",
+  "__mocks__/*.js",
+  "jest.setup.js",
+  ".env.example",
+  ".env.template",
+]
+
+# Кастомные правила
+[secrets.custom_rules]
+AWS_KEY = "AKIA[0-9A-Z]{16}"
+GITHUB_TOKEN = "gh[pousr]_[A-Za-z0-9_]{36,}"
+NPM_TOKEN = "//registry\\.npmjs\\.org/:_authToken=[a-zA-Z0-9_-]{20,}"
+
+[runtime]
+# Запретить console.log с секретами
+deny_runtime_logs = true
+
+# Разрешенные паттерны
+allowed_log_patterns = [
+  "DEBUG=",
+  "NODE_ENV=",
+  "VERSION=",
+]

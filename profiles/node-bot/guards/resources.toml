@@ -1,0 +1,17 @@
+[limits]
+# Лимиты ресурсов для Node.js-бота
+max_duration_sec = 300       # 5 минут
+max_memory_mb = 512          # 512 МБ
+max_cpu_percent = 80         # 80% CPU
+max_file_size_kb = 1024      # 1 МБ
+
+[network]
+# Сетевые правила
+allowed_domains = [
+  "api.twitter.com",
+  "api.telegram.org",
+  "api.discord.com",
+  "api.github.com",
+  "registry.npmjs.org",
+]
+deny_outbound = false

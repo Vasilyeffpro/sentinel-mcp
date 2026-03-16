@@ -1,0 +1,16 @@
+[duplicates]
+# Настройки проверки дублей
+min_lines_for_duplicate = 5
+max_duplicate_ratio = 0.1
+
+# Паттерны строк для игнорирования
+ignore_patterns = [
+  "^import\\s+",
+  "^const\\s+\\w+\\s*=\\s*require",
+  "^export\\s+",
+  "^class\\s+",
+  "^function\\s+",
+  "^async\\s+function",
+  "^const\\s+\\w+\\s*=\\s*\\(",
+  "^@\\w+",
+]
