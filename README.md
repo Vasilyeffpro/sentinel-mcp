@@ -24,7 +24,7 @@ pip install sentinel-mcp
 Или из исходников:
 
 ```bash
-git clone https://github.com/yourname/sentinel-mcp.git
+git clone https://github.com/Vasilyeffpro/sentinel-mcp.git
 cd sentinel-mcp
 pip install -e .
 ```
